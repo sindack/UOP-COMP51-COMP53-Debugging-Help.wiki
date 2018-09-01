@@ -1,0 +1,3 @@
+- pointer stuff
+- null pointer exception
+- dynamic arrays out of bounds
