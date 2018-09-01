@@ -1,1 +1,2 @@
-Welcome to the UOP-COMP51-COMP53-Debugging-Help wiki!
+- add links to other pages
+- provide 1 sentence detail of pages
