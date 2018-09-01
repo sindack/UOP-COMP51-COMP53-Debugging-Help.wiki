@@ -1,0 +1,4 @@
+- visual studio debugger
+- breakpoints
+- step over
+- utilize visual studio to view variable values
