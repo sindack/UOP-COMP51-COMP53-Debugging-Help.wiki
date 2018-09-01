@@ -1,0 +1,3 @@
+- print statements
+- system pause
+- sample project
