@@ -1,0 +1,6 @@
+- debug data structures
+  - linked lists
+  - stack
+  - queue
+  - heap
+  - tree
