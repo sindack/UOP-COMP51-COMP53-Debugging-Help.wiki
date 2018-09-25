@@ -47,6 +47,6 @@ The sub-variables `value` and `next` appear within `list`. The variable `value` 
 
 > expand value of next image coming soon
 
-It looks like Visual Studio is having trouble displaying the sub-value of `next`, since it is having trouble reading the values from memory. This actually means that the variable `next` is equivalent to `NULL`. But it is supposed to be the next list item with the value of the 2nd array index! Maybe there's something wrong in the arrayToLinkedList() function.
+It looks like Visual Studio is having trouble displaying the sub-values of `next`, since it is having trouble reading the values from memory. This actually means that the variable `next` is equivalent to `NULL`. But we're expecting it to be the next list item with the value of the 2nd array index! Maybe there's something wrong in the arrayToLinkedList() function...
 
 > work in progress, rest of guide coming soon
