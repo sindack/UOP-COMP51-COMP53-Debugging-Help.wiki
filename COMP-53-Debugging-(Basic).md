@@ -25,17 +25,9 @@ When we run the program (`F5`), the program will stop at line 31. Visual Studio 
 
 > variables image coming soon
 
-Take note of the value of variable `arr`.
+If you expand the value of `arr` by clicking on the right arrow next to the value, you will be able to see each value in the array. 
 
-Next, advance the program 1 line by clicking on `Step Over` or `F10`. This will run the line
-
-    fillArray(arr, ARRAY_LENGTH);    // Fill array with random numbers.
-
-Notice how the value of variable `arr` gets updated with a list of random numbers!
-
-> arr updated image coming soon
-
-Now let's observe the value of variable `list`.  Advance the program 1 line by clicking on `Step Over` or `F10` to run the line
+Next, let's observe the value of variable `list`.  Advance the program 1 line by clicking on `Step Over` or `F10` to run the line
 
     list = arrayToLinkedList(arr, ARRAY_LENGTH);    // Convert array to linked list.
  
@@ -49,4 +41,28 @@ The sub-variables `value` and `next` appear within `list`. The variable `value` 
 
 It looks like Visual Studio is having trouble displaying the sub-values of `next`, since it is having trouble reading the values from memory. This actually means that the variable `next` is equivalent to `NULL`. But we're expecting it to be the next list item with the value of the 2nd array index! Maybe there's something wrong in the `arrayToLinkedList()` function...
 
-> work in progress, rest of guide coming soon
+# Digging Deeper
+
+Restart the program, and once we get to the breakpoint again, press `Step Into` (`F11`) so that we move into the function call of `arrayToLinkedList()`.
+
+> step into function image coming soon
+
+Observe the value of `list` as we continue to step through the program (keep clicking `Step Over` (`F10`) until we reach the end of the function). Is anything strange going on?
+
+> list value observation image coming soon
+
+It seems like items are not being added to the end of the list. Let's check the `addLinkedListItemToRear()` for proper behavior.
+
+Remove the breakpoint at line 31, and add a breakpoint at line 70. Basically, the program will stop when we add more than 1 item in `list`.
+
+> breakpoint at line 31 image coming soon
+
+Press `Step Into` (`F11`) so that we move into the function call of `addLinkedListItemToRear()`.
+
+> function call of addLinkedListItemToRear coming soon
+
+Keep clicking `Step Over` (`F10`) until the program reaches line 88:
+
+    copy_of_list = item; // Set the end of our list to be our new item.
+
+Observe what is about to happen. We are about to set the end of the list to the new item. The only problem is that the item is not actually linked to the previous item of the list.
