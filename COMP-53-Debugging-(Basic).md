@@ -16,7 +16,7 @@ Here is the basic flow of the program:
 
 However, when first running the program, the contents of the array and linked list will not be equal. It is our job to fix the program so that they are the same!
 
-# Utilizing Breakpoints for Better Understanding
+# Utilizing Breakpoints
 To better understand the program, let's add a breakpoint on line 31.
 
 > line 31 breakpoint image coming soon
@@ -43,7 +43,7 @@ It looks like Visual Studio is having trouble displaying the sub-values of `next
 
 # Digging Deeper
 
-Restart the program, and once we get to the breakpoint again, press `Step Into` (`F11`) so that we move into the function call of `arrayToLinkedList()`.
+Restart the program, and once we get to the breakpoint, press `Step Into` (`F11`) so that we move into the function call of `arrayToLinkedList()`.
 
 > step into function image coming soon
 
@@ -53,7 +53,7 @@ Observe the value of `list` as we continue to step through the program (keep cli
 
 It seems like items are not being added to the end of the list. Let's check the `addLinkedListItemToRear()` for proper behavior.
 
-Remove the breakpoint at line 31, and add a breakpoint at line 70. Basically, the program will stop when we add more than 1 item in `list`.
+Remove the breakpoint at line 31, add a breakpoint at line 70, and restart the program. The program will stop when we begin adding more than 1 item into `list`.
 
 > breakpoint at line 70 image coming soon
 
@@ -99,6 +99,6 @@ to
 
 Run the program again, which should stop at the breakpoint we added on line 70. This time, observe the `list` variable as we Step Over (`F10`) the `addLinkedListItemToRear()` function.  If you expand `list`, we can see that our new item was successfully added! You may continue to click Step Over (`F10`) to watch `list` fill up with items.
 
-Finally, remove any remaining breakpoints and run the program one more time. The result should display the array and linked lists being equal.  Congrats, you've solved a common but important problem with linked lists!
+Finally, remove any remaining breakpoints and run the program one more time. The result should display the array and linked lists being equal.  Congrats, you've fixed a common but important error in linked lists!
 
 > array and linked list equal image coming soon
