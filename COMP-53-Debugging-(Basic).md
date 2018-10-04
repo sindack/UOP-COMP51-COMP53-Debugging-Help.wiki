@@ -55,7 +55,7 @@ It seems like items are not being added to the end of the list. Let's check the 
 
 Remove the breakpoint at line 31, and add a breakpoint at line 70. Basically, the program will stop when we add more than 1 item in `list`.
 
-> breakpoint at line 31 image coming soon
+> breakpoint at line 70 image coming soon
 
 Press `Step Into` (`F11`) so that we move into the function call of `addLinkedListItemToRear()`.
 
@@ -65,4 +65,40 @@ Keep clicking `Step Over` (`F10`) until the program reaches line 88:
 
     copy_of_list = item; // Set the end of our list to be our new item.
 
-Observe what is about to happen. We are about to set the end of the list to the new item. The only problem is that the item is not actually linked to the previous item of the list.
+Observe what is about to happen. We are supposedly setting the end of `copy_of_list` to `item`. The problem is that `item` is not being linked to the previous item of `copy_of_list`, since the next pointer of the final item in `copy_of_list` is still `NULL`.  As a result, no items are being appended to our original `list`.  If you continue clicking Step Over (`F10`), `copy_of_list` becomes `newItem`, but does not append upon `list`.
+
+# Fixing the Error
+
+Recall that linked list nodes point to the next node in the list.
+
+> linked list diagram coming soon
+
+To fix the error, we need to set the end of our existing linked list's next pointer to our new node.
+
+On line 82, change
+
+    while (copy_of_list != NULL) {               // Looping until we get to end of list.
+
+to
+
+    while (copy_of_list->getNext() != NULL) {    // Looping until we get to end of list.
+
+This will allow us to iterate through the list until we reach the final item (instead of continuing beyond the list).
+
+Next, let's have the final node in the list point to our new node.
+
+On line 88, change
+
+    copy_of_list = item;            // Set the end of our list to be our new item.
+
+to
+
+    copy_of_list->setNext(item);    // Set the end of our list to be our new item.
+
+# Wrapping Up
+
+Run the program again, which should stop at the breakpoint we added on line 70. This time, observe the `list` variable as we Step Over (`F10`) the `addLinkedListItemToRear()` function.  If you expand `list`, we can see that our new item was successfully added! You may continue to click Step Over (`F10`) to watch `list` fill up with items.
+
+Finally, remove any remaining breakpoints and run the program one more time. The result should display the array and linked lists being equal.  Congrats, you've solved a common but important problem with linked lists!
+
+> array and linked list equal image coming soon
