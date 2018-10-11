@@ -16,14 +16,16 @@ Here is the basic flow of the program:
 
 However, when first running the program, the contents of the array and linked list will not be equal. It is our job to fix the program so that they are the same!
 
+![runProgram1](https://github.com/sindack/UOP-COMP51-COMP53-Debugging-Help/blob/master/COMP53/basic/images/runProgram1.png?raw=true)
+
 # Utilizing Breakpoints
-To better understand the program, let's add a breakpoint on line 32.
+To better understand the program, let's add a breakpoint on line 32. Click on the empty space to the left of line number 32.
 
-> line 32 breakpoint image coming soon
+![breakpointLine32](https://github.com/sindack/UOP-COMP51-COMP53-Debugging-Help/blob/master/COMP53/basic/images/breakpointLine32.png?raw=true)
 
-When we run the program (`F5`), the program will stop at line 32. Visual Studio will also provide us with a generous amount of information about our currently running process. For now, let's take a look at some of the variables in the program.
+When we run the program (`F5`), the program will stop at line 32. Visual Studio will also provide us with a generous amount of information about our currently running process. For now, let's take a look at some of the variables in the program. Take a look at the "Autos" section in Visual Studio near the bottom of the window.
 
-> variables image coming soon
+![variablesMainFunction](https://github.com/sindack/UOP-COMP51-COMP53-Debugging-Help/blob/master/COMP53/basic/images/variablesMainFunc.png?raw=true)
 
 If you expand the value of `arr` by clicking on the right arrow next to the value, you will be able to see each value in the array. 
 
@@ -33,11 +35,11 @@ Next, let's observe the value of variable `list`.  Advance the program 1 line by
  
 We can see that `list` was updated; however, we cannot see all of the values yet. Expand the value of `list` by clicking on the right arrow next to the value.
 
-> expanding list variable image coming soon
+![expandList1](https://github.com/sindack/UOP-COMP51-COMP53-Debugging-Help/blob/master/COMP53/basic/images/expandList1.png?raw=true)
 
 The sub-variables `value` and `next` appear within `list`. The variable `value` looks correct; it is equal to the first item of `arr`. However, we start running into trouble when we expand the value of `next`.
 
-> expand value of next image coming soon
+![expandList2](https://github.com/sindack/UOP-COMP51-COMP53-Debugging-Help/blob/master/COMP53/basic/images/expandList2.png?raw=true)
 
 It looks like Visual Studio is having trouble displaying the sub-values of `next`, since it is having trouble reading the values from memory. This actually means that the variable `next` is equivalent to `NULL`. But we're expecting it to be the next list item with the value of the 2nd array index! Maybe there's something wrong in the `arrayToLinkedList()` function...
 
@@ -45,21 +47,21 @@ It looks like Visual Studio is having trouble displaying the sub-values of `next
 
 Restart the program, and once we get to the breakpoint, press `Step Into` (`F11`) so that we move into the function call of `arrayToLinkedList()`.
 
-> step into function image coming soon
+![stepIntoArrayToLinkedList](https://github.com/sindack/UOP-COMP51-COMP53-Debugging-Help/blob/master/COMP53/basic/images/setIntoArrayToLinkedList.png?raw=true)
 
 Observe the value of `list` as we continue to step through the program (keep clicking `Step Over` (`F10`) until we reach the end of the function). Is anything strange going on?
 
-> list value observation image coming soon
+![listObservation](https://github.com/sindack/UOP-COMP51-COMP53-Debugging-Help/blob/master/COMP53/basic/images/listObservationArrayToLinkedList.png?raw=true)
 
 It seems like items are not being added to the end of the list. Let's check the `addLinkedListItemToRear()` for proper behavior.
 
 Remove the breakpoint at line 32, add a breakpoint at line 71, and restart the program. The program will stop when we begin adding more than 1 item into `list`.
 
-> breakpoint at line 71 image coming soon
+![breakpointLine71](https://github.com/sindack/UOP-COMP51-COMP53-Debugging-Help/blob/master/COMP53/basic/images/breakpointLine71.png?raw=true)
 
 Press `Step Into` (`F11`) so that we move into the function call of `addLinkedListItemToRear()`.
 
-> function call of addLinkedListItemToRear coming soon
+![stepIntoRear](https://github.com/sindack/UOP-COMP51-COMP53-Debugging-Help/blob/master/COMP53/basic/images/stepIntoRear.png?raw=true)
 
 Keep clicking `Step Over` (`F10`) until the program reaches line 89:
 
@@ -95,10 +97,12 @@ to
 
     copy_of_list->setNext(item);    // Set the end of our list to be our new item.
 
+![fixProblem](https://github.com/sindack/UOP-COMP51-COMP53-Debugging-Help/blob/master/COMP53/basic/images/fixProblem.png?raw=true)
+
 # Wrapping Up
 
 Run the program again, which should stop at the breakpoint we added on line 71. This time, observe the `list` variable as we Step Over (`F10`) the `addLinkedListItemToRear()` function.  If you expand `list`, we can see that our new item was successfully added! You may continue to click Step Over (`F10`) to watch `list` fill up with items.
 
 Finally, remove any remaining breakpoints and run the program one more time. The result should display the array and linked lists being equal.  Congrats, you've fixed a common but important error in linked lists!
 
-> array and linked list equal image coming soon
+![runProgram2](https://github.com/sindack/UOP-COMP51-COMP53-Debugging-Help/blob/master/COMP53/basic/images/runProgram2.png?raw=true)
