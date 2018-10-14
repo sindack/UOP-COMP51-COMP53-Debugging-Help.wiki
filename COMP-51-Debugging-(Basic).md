@@ -9,10 +9,10 @@ Open the .vcxproj file to open the project.
 
 # About the Project
 Here is the basic flow of the program:
-> 1. The program attempt an addition problem.
-> 2. The program attempt a subtract problem.
-> 3. The program attempt a multiplication problem.
-> 4. The program attempt a division problem.
+> 1. The program will attempt an addition problem.
+> 2. The program will attempt a subtract problem.
+> 3. The program will attempt a multiplication problem.
+> 4. The program will attempt a division problem.
 
 However, when first running the program, the results of the math problems will be incorrect. It is our job to fix the program so that the program returns correct answers!
 
