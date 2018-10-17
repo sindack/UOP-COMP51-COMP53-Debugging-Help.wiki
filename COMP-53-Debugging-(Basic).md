@@ -10,9 +10,9 @@ Open the .vcxproj file to open the project, which is located in ***Fill in here*
 # About the Project
 Here is the basic flow of the program in main.cpp:
 > 1. The program will create an integer array filled with random numbers. ***This is incorrect fix***
-> 2. The integer array will be converted into a linked list of integers.
-> 3. The result of the linked list and array will be printed out.
-> 4. The program will compare the contents of the array and linked list to check if both are equal.
+> 2. The integer array will be converted into a linked list of integers  ***mention arrayToLinkedList function***.
+> 3. The result of the linked list and array will be printed out via `printArray`.
+> 4. The program will compare the contents of the array and linked list to check if both are equal (`compareArrayAndLinkedList`).
 
 However, when first running the program, the contents of the array and linked list will not be equal. It is our job to fix the program so that they are the same!
 
